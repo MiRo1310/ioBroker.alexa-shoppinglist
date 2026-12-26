@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateListsOnChange = void 0;
-const utils_1 = require("../../../lib/utils");
+const utils_1 = require("../../../lib/utils.js");
 const addPosition_1 = require("./addPosition");
 const writeState_1 = require("./writeState");
 const logging_1 = require("./logging");
@@ -13,12 +13,14 @@ const updateListsOnChange = async (adapter, sortListActive, sortListInActive, al
             const alexaList = JSON.parse(alexaListJson.val);
             let jsonActive = [];
             let jsonInactive = [];
-            for (const element of alexaList) {
-                if (!element.completed) {
-                    pushToList(jsonActive, element);
-                }
-                else {
-                    pushToList(jsonInactive, element);
+            if (alexaList && Array.isArray(alexaList)) {
+                for (const element of alexaList) {
+                    if (!element.completed) {
+                        pushToList(jsonActive, element);
+                    }
+                    else {
+                        pushToList(jsonInactive, element);
+                    }
                 }
             }
             jsonActive = (0, utils_1.sortList)(jsonActive, sortListActive);

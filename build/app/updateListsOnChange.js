@@ -21,7 +21,7 @@ __export(updateListsOnChange_exports, {
   updateListsOnChange: () => updateListsOnChange
 });
 module.exports = __toCommonJS(updateListsOnChange_exports);
-var import_utils = require("../lib/utils");
+var import_utils = require("../lib/utils.js");
 var import_addPosition = require("./addPosition");
 var import_writeState = require("./writeState");
 var import_logging = require("./logging");
@@ -29,15 +29,17 @@ const updateListsOnChange = async (adapter, sortListActive, sortListInActive, al
   let alexaListJson = {};
   try {
     alexaListJson = await adapter.getForeignStateAsync(alexaState);
-    if ((alexaListJson == null ? void 0 : alexaListJson.val) && typeof alexaListJson.val == "string") {
+    if (alexaListJson?.val && typeof alexaListJson.val == "string") {
       const alexaList = JSON.parse(alexaListJson.val);
       let jsonActive = [];
       let jsonInactive = [];
-      for (const element of alexaList) {
-        if (!element.completed) {
-          pushToList(jsonActive, element);
-        } else {
-          pushToList(jsonInactive, element);
+      if (alexaList && Array.isArray(alexaList)) {
+        for (const element of alexaList) {
+          if (!element.completed) {
+            pushToList(jsonActive, element);
+          } else {
+            pushToList(jsonInactive, element);
+          }
         }
       }
       jsonActive = (0, import_utils.sortList)(jsonActive, sortListActive);
