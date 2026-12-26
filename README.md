@@ -85,6 +85,7 @@ function setOnDblClickCustomShop( myvalue) {
 -->
 ### **WORK IN PROGRESS**
 
+- CHORE: Update dependencies 
 - CHORE: Repository-Checker
 
 ### 1.1.5 (2026-06-04)
