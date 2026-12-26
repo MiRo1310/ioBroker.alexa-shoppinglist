@@ -47,7 +47,7 @@ const sortList = (array, sortBy) => {
   }
   return array;
 };
-const isStateValue = (state, type) => (state == null ? void 0 : state.val) !== void 0 && typeof state.val === type && !state.ack;
+const isStateValue = (state, type) => state?.val !== void 0 && typeof state.val === type && !state.ack;
 const getListId = (id) => {
   const parts = id.split(".");
   parts.pop();

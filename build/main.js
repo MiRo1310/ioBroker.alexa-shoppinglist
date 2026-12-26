@@ -72,8 +72,8 @@ class AlexaShoppinglist extends utils.Adapter {
       let jsonInactive = [];
       const idSortActiveState = await this.getStateAsync(getAdapterIds.idSortActiveList);
       const idSortInActiveState = await this.getStateAsync(getAdapterIds.idSortInActiveList);
-      let sortListActive = (idSortActiveState == null ? void 0 : idSortActiveState.val) ? String(idSortActiveState.val) : "1";
-      let sortListInActive = (idSortInActiveState == null ? void 0 : idSortInActiveState.val) ? String(idSortInActiveState.val) : "1";
+      let sortListActive = idSortActiveState?.val ? String(idSortActiveState.val) : "1";
+      let sortListInActive = idSortInActiveState?.val ? String(idSortInActiveState.val) : "1";
       this.log.info("Alexa State was found");
       await this.setState("info.connection", true, true);
       ({ jsonInactive, jsonActive } = await (0, import_updateListsOnChange.updateListsOnChange)(
@@ -92,7 +92,7 @@ class AlexaShoppinglist extends utils.Adapter {
         isAddPosition
       } = validateIds;
       this.on("stateChange", async (id, state2) => {
-        if ((state2 == null ? void 0 : state2.val) && (state2 == null ? void 0 : state2.val) !== valueOld) {
+        if (state2?.val && state2?.val !== valueOld) {
           valueOld = state2.val;
           try {
             if (id === idAlexa2ListJson) {
