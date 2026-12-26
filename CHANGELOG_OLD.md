@@ -1,4 +1,8 @@
 # Older changes
+## 1.1.1 (2025-08-13)
+
+- FIX: Error reported by sentry
+
 ## 1.1.0 (2025-07-14)
 
 - FEAT: Activate sentry
